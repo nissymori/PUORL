@@ -1,0 +1,11 @@
+# PU classifier (src/puorl/classifier/train.py)
+data:
+  positive_ratio: 0.3
+  size: 1000000
+
+hidden_dims: [256, 256]
+lr: 1.0e-3
+wd: 5.0e-4
+warm_start_epochs: 10
+epochs: 100
+batch_size: 256
