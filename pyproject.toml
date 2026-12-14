@@ -1,0 +1,38 @@
+[project]
+name = "puorl"
+version = "1.0.0"
+description = "Positive-Unlabeled Offline Reinforcement Learning (PUORL) and the domain adaptation baselines DARA and IGDF"
+requires-python = "==3.10.*"
+dependencies = [
+    "jax[cuda12]==0.4.30",
+    "nvidia-cudnn-cu12==9.8.0.87",
+    "flax==0.8.5",
+    "optax==0.2.3",
+    "chex==0.1.86",
+    "distrax==0.1.5",
+    "tensorflow-probability==0.24.0",
+    "torch==2.5.1",
+    "scikit-learn==1.7.2",
+    "numpy==1.26.4",
+    "gym==0.23.1",
+    "cython<3",
+    "mujoco-py==2.1.2.14",
+    "d4rl",
+    "h5py==3.16.0",
+    "pyrallis==0.3.1",
+    "tqdm==4.70.1",
+    "gdown==6.5.2",
+]
+
+[tool.uv]
+package = false
+constraint-dependencies = ["orbax-checkpoint==0.5.20", "setuptools==69.5.1"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+d4rl = { git = "https://github.com/Farama-Foundation/D4RL", rev = "89141a689b0353b0dac3da5cba60da4b1b16254d" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
